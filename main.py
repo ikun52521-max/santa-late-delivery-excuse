@@ -1,15 +1,20 @@
-import os
+"""Santa's late-delivery excuse, written to /output/entry.txt."""
 
-LINE = "Ho ho, sorry I'm late — Mrs. Claus changed the sleigh password, and 'hohoho123' was apparently too predictable for a man in red."
+from pathlib import Path
+
+EXCUSE = (
+    "Ho ho, sorry I'm late — Mrs. Claus changed the sleigh password, "
+    "and 'hohoho123' was apparently too predictable for a man in red."
+)
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 140
-    assert "\n" not in LINE
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def emit() -> None:
+    if not 1 <= len(EXCUSE) <= 140 or "\n" in EXCUSE:
+        raise ValueError("excuse must be one line of 1-140 characters")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(EXCUSE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
